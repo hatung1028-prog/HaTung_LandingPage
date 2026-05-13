@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giải Billiards & Bowling — Ngày hội SKYT 01/06/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Nunito:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E30613;
+  --red-dark: #B30000;
+  --red-light: #FF2D2D;
+  --gold: #FFD700;
+  --gold-dark: #C9A800;
+  --black: #0A0A0A;
+  --dark: #1A1A1A;
+  --navy: #1A1F3A;
+  --gray1: #4A4A4A;
+  --gray2: #7F7F7F;
+  --gray3: #CCCCCC;
+  --gray4: #F5F5F5;
+  --white: #FFFFFF;
+  --text: #0F172A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+
+/* ─── TYPOGRAPHY ─── */
+.font-display{font-family:'Barlow Condensed',sans-serif}
+.font-body{font-family:'Nunito',sans-serif}
+.font-mono{font-family:'Roboto',monospace}
+
+/* ─── GRADIENT TEXT ─── */
+.grad-text{background:linear-gradient(135deg,var(--red) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ─── SECTION HEADINGS ─── */
+.section-eyebrow{font-family:'Roboto',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,44px);font-weight:800;text-transform:uppercase;line-height:1.1;margin-bottom:12px}
+.section-sub{font-size:18px;color:var(--gray1);margin-bottom:40px}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;border-radius:40px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer;border:none;transition:all 0.2s ease;text-transform:uppercase;letter-spacing:1px}
+.btn-primary{background:var(--red);color:var(--white);box-shadow:0 0 30px rgba(227,6,19,0.45)}
+.btn-primary:hover{background:var(--red-dark);box-shadow:0 0 50px rgba(227,6,19,0.7);transform:scale(1.03)}
+.btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.6)}
+.btn-outline:hover{background:rgba(255,255,255,0.1);border-color:var(--white)}
+.btn-gold{background:var(--gold);color:var(--black)}
+.btn-gold:hover{background:#ffec4d;transform:scale(1.03)}
+.btn-pulse{animation:pulse-btn 2s ease-in-out 3}
+@keyframes pulse-btn{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+/* ─── NAV ─── */
+#main-nav{position:sticky;top:0;z-index:1000;background:var(--black);transition:background 0.3s,box-shadow 0.3s;height:64px;display:flex;align-items:center}
+#main-nav.scrolled{background:rgba(10,10,10,0.95);box-shadow:0 2px 24px rgba(0,0,0,0.5);backdrop-filter:blur(12px)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--white);letter-spacing:-0.5px}
+.nav-logo span{color:var(--red)}
+.nav-event{font-family:'Roboto',sans-serif;font-size:11px;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;border-left:1px solid rgba(255,255,255,0.2);padding-left:10px}
+.nav-menu{display:flex;align-items:center;gap:8px;list-style:none}
+.nav-menu a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;font-weight:500;padding:6px 12px;border-radius:6px;transition:all 0.2s;font-family:'Roboto',sans-serif}
+.nav-menu a:hover{color:var(--white);background:rgba(255,255,255,0.08)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-zalo{color:rgba(255,255,255,0.5);font-size:13px;text-decoration:none;font-family:'Roboto',sans-serif;transition:color 0.2s}
+.nav-zalo:hover{color:var(--gold)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);margin:4px 0;transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--black);padding:16px 24px 24px;z-index:999;border-top:1px solid rgba(255,255,255,0.1)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:var(--white);text-decoration:none;padding:12px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,0.08);font-family:'Roboto',sans-serif}
+
+@media(max-width:768px){.nav-menu{display:none}.hamburger{display:block}.nav-event{display:none}}
+
+/* ─── HERO ─── */
+#hero{min-height:100vh;background:linear-gradient(135deg,#0A0A0A 0%,#1A1F3A 60%,#0d0820 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;border-radius:50%;opacity:0;animation:float-particle linear infinite}
+@keyframes float-particle{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:0.5}100%{transform:translateY(-100px) rotate(720deg);opacity:0}}
+.hero-inner{max-width:1280px;margin:0 auto;padding:120px 24px 80px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
+.hero-content{display:flex;flex-direction:column;gap:20px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold);padding:6px 16px;border-radius:20px;font-size:12px;font-family:'Roboto',sans-serif;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,215,0,0.08);width:fit-content}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(44px,6vw,72px);font-weight:900;text-transform:uppercase;line-height:1.05;background:linear-gradient(135deg,#ffffff 0%,#E30613 40%,#FFD700 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:18px;color:rgba(255,255,255,0.82);line-height:1.6}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+.hero-pill{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);padding:8px 16px;border-radius:20px;font-size:13px;font-family:'Roboto',sans-serif}
+.hero-cta-group{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.3);color:var(--gold);padding:6px 14px;border-radius:12px;font-size:12px;font-family:'Roboto',sans-serif;font-weight:500;width:fit-content}
+.hero-visual{position:relative;display:flex;flex-direction:column;gap:16px}
+.hero-img-main{border-radius:20px;overflow:hidden;position:relative;height:280px;background:linear-gradient(135deg,#0d3320 0%,#1a5c38 50%,#0d2e1a 100%);display:flex;align-items:center;justify-content:center;animation:float-img 4s ease-in-out infinite;box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.05)}
+.hero-img-sub{border-radius:16px;overflow:hidden;height:160px;background:linear-gradient(135deg,#0d0d3a 0%,#1a1a5c 50%,#0d0d2e 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,0.4),0 0 0 1px rgba(255,255,255,0.05)}
+@keyframes float-img{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sport-label{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:rgba(255,255,255,0.04);position:absolute;user-select:none;letter-spacing:-2px}
+.sport-icon-big{font-size:64px;text-align:center}
+.sport-info{position:absolute;bottom:16px;left:16px;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.1)}
+.sport-info-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--white);text-transform:uppercase}
+.sport-info-sub{font-size:12px;color:rgba(255,255,255,0.6);font-family:'Roboto',sans-serif}
+.scroll-arrow{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.5);font-size:28px;animation:bounce-arrow 1.8s ease-in-out infinite;cursor:pointer;z-index:2;text-decoration:none}
+@keyframes bounce-arrow{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr;padding:100px 16px 60px}.hero-visual{order:-1}.hero-img-main{height:200px}.hero-img-sub{height:120px}}
+
+/* ─── MARQUEE ─── */
+.marquee-strip{background:var(--red);padding:12px 0;overflow:hidden}
+.marquee-inner{display:flex;animation:marquee 20s linear infinite;width:max-content}
+.marquee-inner span{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--white);padding:0 32px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── STATS STRIP ─── */
+#stats{background:var(--red);padding:40px 0}
+.stats-inner{max-width:1280px;margin:0 auto;padding:0 24px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,0.2);border-bottom:1px solid rgba(255,255,255,0.2)}
+.stat-item{padding:24px 16px;text-align:center;border-right:1px solid rgba(255,255,255,0.2)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,5vw,56px);font-weight:900;color:var(--white);line-height:1;display:block}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.75);margin-top:4px;font-family:'Roboto',sans-serif}
+.stats-warning{margin-top:20px;background:rgba(0,0,0,0.3);border-left:4px solid var(--gold);padding:14px 20px;border-radius:0 8px 8px 0;color:var(--gold);font-size:14px;font-family:'Roboto',sans-serif;font-weight:500}
+
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stat-item:nth-child(2){border-right:none}.stat-item:nth-child(3){border-right:1px solid rgba(255,255,255,0.2);border-top:1px solid rgba(255,255,255,0.2)}.stat-item:nth-child(4){border-top:1px solid rgba(255,255,255,0.2)}}
+
+/* ─── EVENT SECTION ─── */
+#section-event{background:var(--gray4);padding:80px 0}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+.tab-bar{display:flex;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+.tab-btn{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;padding:10px 28px;border-radius:30px;border:2px solid var(--gray3);background:transparent;color:var(--gray1);cursor:pointer;transition:all 0.2s;text-transform:uppercase;letter-spacing:1px}
+.tab-btn.active{background:var(--red);color:var(--white);border-color:var(--red)}
+.tab-btn:hover:not(.active){background:rgba(227,6,19,0.06);border-color:var(--red);color:var(--red)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cards-grid.two-col{grid-template-columns:repeat(2,1fr)}
+.event-card{background:var(--white);border-radius:16px;padding:28px 24px;box-shadow:0 4px 20px rgba(0,0,0,0.07);border-top:4px solid var(--red);transition:all 0.2s ease;position:relative;overflow:hidden}
+.event-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.event-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,0.12)}
+.event-card-icon{font-size:40px;margin-bottom:12px;display:block}
+.event-card-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;text-transform:uppercase;color:var(--black);margin-bottom:8px}
+.event-card-desc{font-size:15px;color:var(--gray1);line-height:1.6;margin-bottom:14px}
+.event-tag{display:inline-block;background:rgba(26,31,58,0.08);color:var(--navy);padding:4px 12px;border-radius:12px;font-size:12px;font-family:'Roboto',sans-serif;font-weight:500}
+.sport-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;margin-top:40px;background:var(--white);border-radius:16px;padding:32px;box-shadow:0 4px 20px rgba(0,0,0,0.07)}
+.compare-side{text-align:center}
+.compare-icon{font-size:48px;margin-bottom:8px}
+.compare-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;text-transform:uppercase;color:var(--black)}
+.compare-count{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;line-height:1}
+.compare-count.red{color:var(--red)}
+.compare-count.navy{color:var(--navy)}
+.compare-label{font-size:13px;color:var(--gray2);font-family:'Roboto',sans-serif;margin-top:2px}
+.compare-divider{width:1px;background:var(--gray3);height:80px;margin:0 auto}
+
+@media(max-width:768px){.cards-grid,.cards-grid.two-col{grid-template-columns:1fr}.sport-compare{grid-template-columns:1fr;gap:16px}.compare-divider{width:80px;height:1px}}
+
+/* ─── DETAIL SECTION ─── */
+#section-detail{background:var(--white);padding:80px 0}
+.alternating{display:flex;flex-direction:column;gap:64px}
+.alt-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.alt-row.reverse{direction:rtl}
+.alt-row.reverse > *{direction:ltr}
+.alt-text{display:flex;flex-direction:column;gap:16px}
+.alt-h3{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;text-transform:uppercase;color:var(--black)}
+.alt-body{font-size:16px;color:var(--gray1);line-height:1.7}
+.alt-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.alt-bullets li{font-size:14px;color:var(--gray1);padding-left:24px;position:relative;font-family:'Roboto',sans-serif}
+.alt-bullets li::before{content:'✅';position:absolute;left:0;font-size:14px}
+.alt-visual{border-radius:20px;height:280px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.alt-visual-billiards{background:linear-gradient(135deg,#0d3320 0%,#1a5c38 50%,#0d2e1a 100%)}
+.alt-visual-bowling{background:linear-gradient(135deg,#0d0d3a 0%,#1a1a5c 50%,#0d0d2e 100%)}
+
+@media(max-width:768px){.alt-row,.alt-row.reverse{grid-template-columns:1fr;direction:ltr}}
+
+/* ─── STEPS SECTION ─── */
+#section-how{background:var(--black);padding:80px 0}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.steps-grid::before{content:'';position:absolute;top:48px;left:16%;right:16%;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));z-index:0}
+.step-card{text-align:center;padding:0 24px;position:relative;z-index:1}
+.step-num{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--gold));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:var(--white);box-shadow:0 0 30px rgba(227,6,19,0.5);border:3px solid rgba(255,255,255,0.1)}
+.step-icon{font-size:28px;margin-bottom:10px;display:block}
+.step-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--white);text-transform:uppercase;margin-bottom:8px}
+.step-desc{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.6;font-family:'Roboto',sans-serif}
+.step-warn{background:rgba(227,6,19,0.15);border:1px solid rgba(227,6,19,0.4);color:rgba(255,100,100,0.9);padding:6px 12px;border-radius:8px;font-size:12px;font-family:'Roboto',sans-serif;margin-top:12px;display:inline-block}
+.deadline-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(227,6,19,0.2);border:1px solid var(--red);color:var(--red-light);padding:10px 24px;border-radius:20px;font-size:14px;font-family:'Roboto',sans-serif;font-weight:500;margin:40px auto 0;animation:pulse-border 2s ease-in-out infinite}
+@keyframes pulse-border{0%,100%{box-shadow:0 0 0 0 rgba(227,6,19,0.4)}50%{box-shadow:0 0 0 8px rgba(227,6,19,0)}}
+
+@media(max-width:768px){.steps-grid{grid-template-columns:1fr;gap:32px}.steps-grid::before{display:none}.step-card{padding:0}.step-num{width:72px;height:72px;font-size:36px}}
+
+/* ─── PRIZES ─── */
+#section-prizes{background:var(--navy);padding:80px 0}
+.podium-wrapper{display:flex;justify-content:center;align-items:flex-end;gap:0;margin-bottom:48px}
+.podium-place{text-align:center;padding:20px 24px;border-radius:12px 12px 0 0;min-width:180px}
+.podium-place.second{height:160px;background:linear-gradient(180deg,rgba(192,192,192,0.15) 0%,rgba(192,192,192,0.05) 100%);border:1px solid rgba(192,192,192,0.3)}
+.podium-place.first{height:200px;background:linear-gradient(180deg,rgba(255,215,0,0.2) 0%,rgba(255,215,0,0.05) 100%);border:1px solid rgba(255,215,0,0.5);box-shadow:0 0 40px rgba(255,215,0,0.2)}
+.podium-place.third{height:130px;background:linear-gradient(180deg,rgba(205,127,50,0.15) 0%,rgba(205,127,50,0.05) 100%);border:1px solid rgba(205,127,50,0.3)}
+.podium-medal{font-size:40px;display:block;margin-bottom:8px}
+.podium-rank{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;display:block}
+.podium-rank.gold{color:var(--gold)}
+.podium-rank.silver{color:#C0C0C0}
+.podium-rank.bronze{color:#CD7F32}
+.podium-text{font-size:12px;color:rgba(255,255,255,0.5);font-family:'Roboto',sans-serif;margin-top:4px}
+.prizes-table{width:100%;border-collapse:collapse;font-family:'Roboto',sans-serif}
+.prizes-table th{background:var(--red);color:var(--white);padding:12px 16px;text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.prizes-table td{padding:12px 16px;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.85)}
+.prizes-table tr:nth-child(even) td{background:rgba(255,255,255,0.03)}
+.prizes-table tr:hover td{background:rgba(255,255,255,0.06)}
+.prize-tbd{color:var(--gold);font-style:italic;font-size:12px}
+.fair-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,100,0.1);border:1px solid rgba(0,200,100,0.3);color:rgba(100,255,150,0.9);padding:10px 20px;border-radius:12px;font-size:13px;font-family:'Roboto',sans-serif;margin-top:24px}
+
+/* ─── EVENT INFO ─── */
+#section-info{background:var(--gray4);padding:80px 0}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.info-table{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.07)}
+.info-row{display:grid;grid-template-columns:40px 1fr 1.5fr;gap:12px;padding:16px 20px;align-items:start;border-bottom:1px solid var(--gray3)}
+.info-row:last-child{border-bottom:none}
+.info-icon{font-size:20px;margin-top:2px}
+.info-key{font-size:13px;font-family:'Roboto',sans-serif;font-weight:500;color:var(--gray2);text-transform:uppercase;letter-spacing:0.5px;padding-top:3px}
+.info-val{font-size:15px;color:var(--text);font-weight:600}
+.info-val.highlight{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;background:linear-gradient(135deg,var(--red),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.warning-box{background:rgba(227,6,19,0.06);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:16px 20px;margin-top:20px}
+.warning-box-title{font-family:'Roboto',sans-serif;font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.warning-box-text{font-size:14px;color:var(--gray1);line-height:1.5}
+.guarantee-box{background:rgba(0,180,80,0.06);border-left:4px solid #00b450;border-radius:0 12px 12px 0;padding:16px 20px;margin-top:12px}
+.guarantee-box-text{font-size:14px;color:var(--gray1);line-height:1.5}
+.cta-box{background:var(--black);border-radius:20px;padding:40px 32px;text-align:center;position:sticky;top:80px}
+.cta-box-free{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,8vw,72px);font-weight:900;line-height:1;background:linear-gradient(135deg,var(--red),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:8px}
+.cta-box-sub{font-size:14px;color:rgba(255,255,255,0.5);font-family:'Roboto',sans-serif;margin-bottom:28px}
+.cta-box-btc{margin-top:20px;font-size:13px;color:rgba(255,255,255,0.4);font-family:'Roboto',sans-serif}
+.cta-box-btc a{color:var(--gold);text-decoration:none}
+
+@media(max-width:768px){.info-grid{grid-template-columns:1fr}}
+
+/* ─── FAQ ─── */
+#section-faq{background:var(--white);padding:80px 0}
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--gray3)}
+.faq-question{display:flex;justify-content:space-between;align-items:center;padding:18px 0;cursor:pointer;font-size:16px;font-weight:600;color:var(--text);transition:color 0.2s;gap:16px}
+.faq-question:hover{color:var(--red)}
+.faq-chevron{font-size:20px;color:var(--gray2);transition:transform 0.25s;flex-shrink:0;font-family:monospace}
+.faq-item.open .faq-chevron{transform:rotate(90deg);color:var(--red)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease;font-size:15px;color:var(--gray1);line-height:1.6}
+.faq-answer-inner{padding:0 0 16px;font-family:'Roboto',sans-serif}
+.faq-item.open .faq-answer{max-height:200px}
+.faq-cta-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:40px}
+
+/* ─── FINAL CTA ─── */
+#section-final{background:linear-gradient(135deg,#0A0A0A 0%,#1A1F3A 100%);padding:100px 0;text-align:center;position:relative;overflow:hidden}
+.final-h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,8vw,84px);font-weight:900;text-transform:uppercase;line-height:1.05;margin-bottom:16px;background:linear-gradient(135deg,var(--white) 0%,var(--red) 40%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.countdown-wrap{display:flex;justify-content:center;gap:12px;margin:40px 0;flex-wrap:wrap}
+.cd-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px 20px;min-width:90px;text-align:center}
+.cd-num{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,6vw,52px);font-weight:900;color:var(--white);line-height:1;display:block}
+.cd-label{font-size:11px;color:rgba(255,255,255,0.4);font-family:'Roboto',sans-serif;letter-spacing:2px;text-transform:uppercase;margin-top:4px;display:block}
+.final-cta{font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,2.5vw,22px);font-weight:800;padding:22px 60px;border-radius:50px;background:var(--red);color:var(--white);text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:0 0 60px rgba(227,6,19,0.7);animation:pulse-cta 2s ease-in-out infinite;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s;border:none;cursor:pointer}
+.final-cta:hover{background:var(--red-dark);box-shadow:0 0 80px rgba(227,6,19,0.9);transform:scale(1.04)}
+@keyframes pulse-cta{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.final-micro{font-size:14px;color:rgba(255,255,255,0.45);margin:16px 0;font-family:'Roboto',sans-serif}
+.urgency-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(227,6,19,0.2);border:1px solid rgba(227,6,19,0.5);color:rgba(255,150,150,0.9);padding:8px 20px;border-radius:20px;font-size:13px;font-family:'Roboto',sans-serif;font-weight:500;margin-bottom:20px}
+.guarantee-line{font-size:14px;color:rgba(100,255,150,0.7);margin-top:16px;font-family:'Roboto',sans-serif}
+.final-links{display:flex;justify-content:center;gap:24px;margin-top:24px;flex-wrap:wrap}
+.final-link{color:rgba(255,255,255,0.45);font-size:13px;text-decoration:none;font-family:'Roboto',sans-serif;transition:color 0.2s;display:flex;align-items:center;gap:6px}
+.final-link:hover{color:var(--gold)}
+
+/* ─── FOOTER ─── */
+footer{background:#050505;padding:64px 0 0;border-top:1px solid #111}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--white);letter-spacing:-0.5px}
+.footer-brand-name span{color:var(--red)}
+.footer-tagline{font-size:14px;color:rgba(255,255,255,0.4);margin-top:6px;line-height:1.5;font-family:'Roboto',sans-serif}
+.footer-zalo{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);padding:8px 16px;border-radius:10px;font-size:13px;text-decoration:none;font-family:'Roboto',sans-serif;transition:all 0.2s}
+.footer-zalo:hover{background:rgba(255,255,255,0.1);color:var(--white)}
+.footer-col-title{font-family:'Roboto',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
+.footer-nav a{display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:14px;padding:5px 0;font-family:'Roboto',sans-serif;transition:color 0.2s}
+.footer-nav a:hover{color:var(--red)}
+.footer-contact-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;font-size:14px;color:rgba(255,255,255,0.55);font-family:'Roboto',sans-serif}
+.footer-contact-item a{color:var(--gold);text-decoration:none}
+.footer-divider{height:1px;background:#111;margin:0}
+.footer-bottom{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:12px}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25);font-family:'Roboto',sans-serif}
+.footer-event-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);color:rgba(255,215,0,0.7);padding:6px 16px;border-radius:16px;font-size:12px;font-family:'Roboto',sans-serif}
+
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}}
+
+/* ─── STICKY BAR ─── */
+#sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:998;background:var(--red);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;transform:translateY(100%);transition:transform 0.3s ease;box-shadow:0 -4px 20px rgba(227,6,19,0.4)}
+#sticky-bar.visible{transform:translateY(0)}
+.sticky-text{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:1px}
+.sticky-btn{background:var(--gold);color:var(--black);padding:8px 20px;border-radius:20px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;transition:all 0.2s;text-transform:uppercase}
+.sticky-btn:hover{background:#ffec4d}
+
+/* ─── TOAST ─── */
+#toast{position:fixed;bottom:80px;left:24px;z-index:997;background:rgba(10,10,10,0.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);padding:12px 18px;border-radius:12px;max-width:280px;opacity:0;transform:translateX(-16px);transition:all 0.4s ease;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(0)}
+.toast-text{font-size:13px;color:rgba(255,255,255,0.85);font-family:'Roboto',sans-serif;line-height:1.4}
+.toast-dot{width:8px;height:8px;background:#00cc66;border-radius:50%;display:inline-block;margin-right:6px;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ─── SCROLL ANIMATION ─── */
+.reveal{opacity:0;transform:translateY(32px);transition:all 0.6s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+/* ─── UTILS ─── */
+.text-center{text-align:center}
+.mt-8{margin-top:8px}
+.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}
+.mt-40{margin-top:40px}
+.flex-center{display:flex;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-logo">viettel <span>networks</span></div>
+      <div class="nav-event">NGÀY HỘI SKYT 2026</div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#section-event">Nội dung thi đấu</a></li>
+      <li><a href="#section-prizes">Giải thưởng</a></li>
+      <li><a href="#section-how">Đăng ký</a></li>
+      <li><a href="#section-faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#" class="nav-zalo">💬 Zalo BTC</a>
+      <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" class="btn btn-gold" style="padding:9px 22px;font-size:15px" target="_blank">Đăng ký ngay</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#section-event" onclick="closeMobile()">Nội dung thi đấu</a>
+  <a href="#section-prizes" onclick="closeMobile()">Giải thưởng</a>
+  <a href="#section-how" onclick="closeMobile()">Đăng ký</a>
+  <a href="#section-faq" onclick="closeMobile()">FAQ</a>
+  <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" target="_blank" style="color:var(--gold);font-weight:700;margin-top:8px">🎯 Đăng ký tham gia ngay →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">🏆 Sự kiện thể thao nội bộ — Ngày hội SKYT 2026</div>
+      <h1 class="hero-h1">GIẢI BILLIARDS<br>&amp; BOWLING<br>NGÀY HỘI SKYT<br>01/06/2026</h1>
+      <p class="hero-sub">Cơ thủ hay Bowler? Đây là sân chơi của bạn —<br>Đăng ký ngay để tranh tài cùng đồng nghiệp!</p>
+      <div class="hero-pills">
+        <span class="hero-pill">🎱 3 Nội dung Billiards</span>
+        <span class="hero-pill">🎳 Bowling nam &amp; nữ</span>
+        <span class="hero-pill">🏅 Giải thưởng hấp dẫn</span>
+      </div>
+      <div class="hero-cta-group">
+        <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" class="btn btn-primary btn-pulse" target="_blank">🎯 Đăng ký tham gia ngay</a>
+        <a href="#section-event" class="btn btn-outline">📋 Xem thể lệ thi đấu</a>
+      </div>
+      <div class="hero-badge">🏆 NGÀY HỘI SKYT 01/06/2026</div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-main">
+        <span class="sport-label">BILLIARDS</span>
+        <div style="text-align:center;z-index:1">
+          <div class="sport-icon-big">🎱</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:2px;margin-top:8px">Carom · Lỗ</div>
+        </div>
+        <div class="sport-info">
+          <div class="sport-info-title">3 Nội dung thi đấu</div>
+          <div class="sport-info-sub">Carom 1 băng · 3 băng · Billiards lỗ</div>
+        </div>
+      </div>
+      <div class="hero-img-sub">
+        <span class="sport-label" style="font-size:60px">BOWLING</span>
+        <div style="text-align:center;z-index:1">
+          <div style="font-size:48px">🎳</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:2px;margin-top:6px">Nam · Nữ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#stats" class="scroll-arrow">↓</a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marquee-inner">
+    <span>🎱 Billiards Carom 1 Băng</span>
+    <span>🎱 Billiards Carom 3 Băng</span>
+    <span>🎱 Billiards Lỗ Đôi Nam</span>
+    <span>🎳 Bowling Nam</span>
+    <span>🎳 Bowling Nữ</span>
+    <span>🏆 Trao Giải 100%</span>
+    <span>📅 Ngày 01/06/2026</span>
+    <span>🎯 Đăng Ký Ngay</span>
+    <span>🎱 Billiards Carom 1 Băng</span>
+    <span>🎱 Billiards Carom 3 Băng</span>
+    <span>🎱 Billiards Lỗ Đôi Nam</span>
+    <span>🎳 Bowling Nam</span>
+    <span>🎳 Bowling Nữ</span>
+    <span>🏆 Trao Giải 100%</span>
+    <span>📅 Ngày 01/06/2026</span>
+    <span>🎯 Đăng Ký Ngay</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="5">0</span>
+        <div class="stat-label">Nội dung thi đấu</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-num" data-target="2">0</span>
+        <div class="stat-label">Bộ môn thể thao</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-num" style="font-size:clamp(32px,4vw,48px)" data-target="1" data-prefix="0">01</span>
+        <div class="stat-label">Đăng ký / Người</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-num" style="font-size:clamp(32px,4vw,48px)">100%</span>
+        <div class="stat-label">Hạng mục đều trao giải</div>
+      </div>
+    </div>
+    <div class="stats-warning reveal">
+      ⚠️ <strong>LƯU Ý QUAN TRỌNG:</strong> Mỗi người chỉ được đăng ký <strong>01 nội dung thi đấu duy nhất</strong> (bao gồm cả Billiards và Bowling)
+    </div>
+  </div>
+</section>
+
+<!-- EVENT SECTION -->
+<section id="section-event">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="section-eyebrow">Sân chơi của bạn</p>
+      <h2 class="section-title grad-text">Nội dung thi đấu</h2>
+      <p class="section-sub">Chọn môn bạn yêu thích — Sân chơi đang chờ bạn!</p>
+    </div>
+    <div class="tab-bar reveal">
+      <button class="tab-btn active" onclick="switchTab('billiards',this)">🎱 Billiards</button>
+      <button class="tab-btn" onclick="switchTab('bowling',this)">🎳 Bowling</button>
+    </div>
+    <div class="tab-content active" id="tab-billiards">
+      <div class="cards-grid">
+        <div class="event-card reveal">
+          <span class="event-card-icon">🎱</span>
+          <div class="event-card-title">Carom 1 Băng Đôi Nam</div>
+          <p class="event-card-desc">Thử sức với Carom 1 băng — không lỗ, thuần kỹ thuật đẳng cấp. BTC sẽ random ghép cặp để tạo bất ngờ kịch tính!</p>
+          <span class="event-tag">Đôi nam</span>
+        </div>
+        <div class="event-card reveal reveal-delay-1">
+          <span class="event-card-icon">🎯</span>
+          <div class="event-card-title">Carom 3 Băng Đôi Nam</div>
+          <p class="event-card-desc">Carom 3 băng — đỉnh cao của bi-a nghệ thuật. Cần tư duy tốc độ và kỹ thuật điêu luyện. Bạn có đủ bản lĩnh?</p>
+          <span class="event-tag">Đôi nam</span>
+        </div>
+        <div class="event-card reveal reveal-delay-2">
+          <span class="event-card-icon">🎱</span>
+          <div class="event-card-title">Billiards Lỗ Đôi Nam</div>
+          <p class="event-card-desc">Pool/Billiards lỗ — môn phổ biến nhất, chiến thuật đa dạng. Ghép đôi ngẫu nhiên, ai cũng có cơ hội chiến thắng!</p>
+          <span class="event-tag">Đôi nam</span>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-bowling">
+      <div class="cards-grid two-col">
+        <div class="event-card reveal">
+          <span class="event-card-icon">🎳</span>
+          <div class="event-card-title">Bowling Nam</div>
+          <p class="event-card-desc">Lao bóng, hạ pin, phá kỷ lục! Bowling nam quy tụ những tay chơi chắc tay nhất. Bạn có sẵn sàng gây bất ngờ?</p>
+          <span class="event-tag">Nam</span>
+        </div>
+        <div class="event-card reveal reveal-delay-1">
+          <span class="event-card-icon">🎳</span>
+          <div class="event-card-title">Bowling Nữ</div>
+          <p class="event-card-desc">Sân chơi riêng cho các nữ CBCNV — đầy năng lượng và tinh thần tranh tài. Strike hay Spare, đều xứng đáng được vinh danh!</p>
+          <span class="event-tag">Nữ</span>
+        </div>
+      </div>
+    </div>
+    <div class="sport-compare reveal">
+      <div class="compare-side">
+        <div class="compare-icon">🎱</div>
+        <div class="compare-title">Billiards</div>
+        <div class="compare-count red">3</div>
+        <div class="compare-label">nội dung thi đấu</div>
+      </div>
+      <div class="compare-divider"></div>
+      <div class="compare-side">
+        <div class="compare-icon">🎳</div>
+        <div class="compare-title">Bowling</div>
+        <div class="compare-count navy">2</div>
+        <div class="compare-label">nội dung (nam &amp; nữ)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL ALTERNATING -->
+<section id="section-detail">
+  <div class="container">
+    <div class="alternating">
+      <div class="alt-row reveal">
+        <div class="alt-text">
+          <p class="section-eyebrow">Billiards</p>
+          <h3 class="alt-h3">🎱 Sân Bi-a Đỉnh Cao</h3>
+          <p class="alt-body">Từ Carom 1 băng thanh lịch, Carom 3 băng điêu luyện đến Billiards lỗ chiến lược — Ngày hội SKYT 2026 mang đến 3 nội dung Billiards cho mọi trình độ. BTC random ghép cặp ngẫu nhiên, tạo nên những cuộc đối đầu kịch tính không thể đoán trước.</p>
+          <ul class="alt-bullets">
+            <li>3 nội dung thi đấu đa dạng</li>
+            <li>Đôi nam — ghép cặp ngẫu nhiên bởi BTC</li>
+            <li>100% hạng mục đều có giải thưởng</li>
+          </ul>
+        </div>
+        <div class="alt-visual alt-visual-billiards">
+          <span class="sport-label">BILLIARDS</span>
+          <div style="text-align:center;z-index:1">
+            <div style="font-size:72px">🎱</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:3px;margin-top:8px">CAROM · LỖ</div>
+          </div>
+        </div>
+      </div>
+      <div class="alt-row reverse reveal">
+        <div class="alt-visual alt-visual-bowling">
+          <span class="sport-label">BOWLING</span>
+          <div style="text-align:center;z-index:1">
+            <div style="font-size:72px">🎳</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:3px;margin-top:8px">NAM · NỮ</div>
+          </div>
+        </div>
+        <div class="alt-text">
+          <p class="section-eyebrow">Bowling</p>
+          <h3 class="alt-h3">🎳 Làn Bowling Sôi Động</h3>
+          <p class="alt-body">Bowling nam và Bowling nữ — hai hạng mục riêng biệt, hai sân chơi đầy hứng khởi. Ai có kỹ thuật tốt nhất, ai strike nhiều nhất — tất cả sẽ được chứng minh ngay tại Ngày hội SKYT 01/06/2026.</p>
+          <ul class="alt-bullets">
+            <li>Nam &amp; Nữ thi đấu riêng biệt</li>
+            <li>100% trao thưởng mỗi hạng mục</li>
+            <li>Thi đấu fair-play có BTC giám sát</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO JOIN -->
+<section id="section-how">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="section-eyebrow" style="color:var(--gold)">3 bước đơn giản</p>
+      <h2 class="section-title" style="color:var(--white)">Cách Thức Tham Gia</h2>
+    </div>
+    <div class="steps-grid mt-40">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <span class="step-icon">📝</span>
+        <div class="step-title">Đăng ký Online</div>
+        <p class="step-desc">Điền Google Form đăng ký trực tuyến, chọn đúng 01 nội dung thi đấu mà bạn muốn tham gia.</p>
+        <div class="step-warn">⚠️ Chỉ chọn 01 môn duy nhất</div>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <span class="step-icon">📱</span>
+        <div class="step-title">Nhận Xác Nhận</div>
+        <p class="step-desc">BTC random ghép cặp và thông báo lịch thi đấu cho từng hạng mục qua kênh nội bộ SKYT 2026.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <span class="step-icon">🏆</span>
+        <div class="step-title">Thi Đấu 01/06</div>
+        <p class="step-desc">Có mặt đúng giờ, thi đấu fair-play, tranh tài đỉnh cao và nhận giải thưởng xứng đáng!</p>
+      </div>
+    </div>
+    <div class="flex-center mt-40 reveal">
+      <div class="deadline-pill">⏰ Đăng ký sớm — Số lượng hạng mục có hạn!</div>
+    </div>
+    <div class="flex-center mt-24 reveal">
+      <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" class="btn btn-primary" target="_blank">🎯 Tôi muốn đăng ký ngay</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRIZES -->
+<section id="section-prizes">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="section-eyebrow" style="color:var(--gold)">Vinh danh</p>
+      <h2 class="section-title" style="color:var(--white)">Giải Thưởng &amp; Vinh Danh</h2>
+    </div>
+    <div class="podium-wrapper reveal mt-40">
+      <div class="podium-place second">
+        <span class="podium-medal">🥈</span>
+        <span class="podium-rank silver">Nhì</span>
+        <div class="podium-text">Giải Nhì</div>
+      </div>
+      <div class="podium-place first">
+        <span class="podium-medal">🥇</span>
+        <span class="podium-rank gold">Nhất</span>
+        <div class="podium-text">Giải Nhất</div>
+      </div>
+      <div class="podium-place third">
+        <span class="podium-medal">🥉</span>
+        <span class="podium-rank bronze">Ba</span>
+        <div class="podium-text">Giải Ba</div>
+      </div>
+    </div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="prizes-table" style="border-radius:12px;overflow:hidden">
+        <thead>
+          <tr>
+            <th>Hạng mục</th>
+            <th>🥇 Giải Nhất</th>
+            <th>🥈 Giải Nhì</th>
+            <th>🥉 Giải Ba</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🎱 Carom 1 Băng Đôi Nam</td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+          </tr>
+          <tr>
+            <td>🎯 Carom 3 Băng Đôi Nam</td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+          </tr>
+          <tr>
+            <td>🎱 Billiards Lỗ Đôi Nam</td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+          </tr>
+          <tr>
+            <td>🎳 Bowling Nam</td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+          </tr>
+          <tr>
+            <td>🎳 Bowling Nữ</td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+            <td><span class="prize-tbd">Sẽ công bố</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="flex-center reveal">
+      <div class="fair-badge">🤝 Thi đấu fair-play — BTC chứng kiến toàn bộ trận đấu</div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="section-info">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="section-eyebrow">Chi tiết</p>
+      <h2 class="section-title grad-text">Thông Tin Sự Kiện</h2>
+    </div>
+    <div class="info-grid mt-40">
+      <div>
+        <div class="info-table reveal">
+          <div class="info-row">
+            <span class="info-icon">📅</span>
+            <div class="info-key">Ngày thi đấu</div>
+            <div class="info-val" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--red)">01/06/2026</div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">🎱</span>
+            <div class="info-key">Billiards</div>
+            <div class="info-val" style="font-size:14px">Carom 1 băng · Carom 3 băng · Billiards lỗ (đôi nam)</div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">🎳</span>
+            <div class="info-key">Bowling</div>
+            <div class="info-val" style="font-size:14px">Bowling Nam · Bowling Nữ</div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">📋</span>
+            <div class="info-key">Thể lệ</div>
+            <div class="info-val" style="font-size:14px">Mỗi người đăng ký 01 nội dung duy nhất · BTC random ghép cặp</div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">💰</span>
+            <div class="info-key">Chi phí</div>
+            <div class="info-val highlight">100% MIỄN PHÍ</div>
+          </div>
+        </div>
+        <div class="warning-box reveal">
+          <div class="warning-box-title">⚠️ Lưu ý quan trọng</div>
+          <div class="warning-box-text">Mỗi người chỉ được đăng ký <strong>01 nội dung thi đấu duy nhất</strong>, bao gồm cả Billiards và Bowling.</div>
+        </div>
+        <div class="guarantee-box reveal">
+          <div class="guarantee-box-text">✅ <strong>Cam kết:</strong> Tất cả hạng mục đều được trao thưởng — Không có người về tay không!</div>
+        </div>
+      </div>
+      <div>
+        <div class="cta-box reveal">
+          <span class="cta-box-free">100%<br>MIỄN PHÍ</span>
+          <p class="cta-box-sub">Dành cho toàn thể CBCNV tham dự Ngày hội SKYT 2026</p>
+          <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" class="btn btn-primary" style="width:100%;justify-content:center;font-size:16px" target="_blank">👉 Đăng ký tại đây</a>
+          <p class="cta-box-btc">Ban Tổ Chức Ngày hội SKYT 2026<br>📱 <a href="#">Zalo nhóm BTC SKYT</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="section-faq">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="section-eyebrow">Giải đáp thắc mắc</p>
+      <h2 class="section-title grad-text">Câu Hỏi Thường Gặp</h2>
+    </div>
+    <div class="faq-list mt-40">
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Tôi có thể đăng ký mấy môn?</span>
+          <span class="faq-chevron">›</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">Mỗi người chỉ đăng ký được <strong>01 nội dung duy nhất</strong>, bao gồm cả Billiards lẫn Bowling nhé! Hãy chọn môn bạn tự tin nhất để thi đấu hết mình.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>BTC ghép cặp như thế nào?</span>
+          <span class="faq-chevron">›</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">BTC sẽ <strong>random (ngẫu nhiên) ghép cặp</strong> cho tất cả các hạng mục Billiards và Bowling. Kết quả ghép cặp sẽ được thông báo qua kênh nội bộ SKYT 2026.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Bowling có phân nam nữ không?</span>
+          <span class="faq-chevron">›</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">Có! Bowling được chia thành 2 hạng mục riêng biệt: <strong>Bowling Nam</strong> và <strong>Bowling Nữ</strong>. Còn Billiards (Carom 1 băng, Carom 3 băng, Billiards lỗ) chỉ có hạng mục Đôi Nam.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Nếu đăng ký mà không đến được thì sao?</span>
+          <span class="faq-chevron">›</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">Vui lòng thông báo cho BTC sớm nhất qua Zalo nhóm nếu bạn có việc đột xuất không thể tham dự, để BTC có phương án điều chỉnh kịp thời.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Giải thưởng có những gì?</span>
+          <span class="faq-chevron">›</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">Mỗi hạng mục đều có <strong>Giải Nhất, Nhì, Ba</strong> với phần thưởng hấp dẫn từ BTC. Chi tiết giải thưởng sẽ được công bố sớm — theo dõi kênh nội bộ SKYT 2026!</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Hạn đăng ký là khi nào?</span>
+          <span class="faq-chevron">›</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">Đăng ký sớm để đảm bảo suất — <strong>số lượng hạng mục có hạn</strong>. BTC sẽ thông báo đóng đăng ký khi đủ số lượng. Đừng để mất cơ hội!</div></div>
+      </div>
+    </div>
+    <div class="faq-cta-row reveal">
+      <a href="#" class="btn btn-outline" style="color:var(--text);border-color:var(--gray3)">💬 Liên hệ BTC qua Zalo</a>
+      <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" class="btn btn-primary" target="_blank">🎯 Đăng ký ngay</a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="section-final">
+  <div class="container text-center">
+    <div class="urgency-pill reveal">⏰ Đăng ký sớm — Số lượng có hạn — Giữ suất ngay hôm nay!</div>
+    <h2 class="final-h2 reveal">🔥 Cơ Thủ Hay Bowler<br>Sân Khấu Đang Chờ Bạn!</h2>
+    <div class="countdown-wrap reveal">
+      <div class="cd-box">
+        <span class="cd-num" id="cd-days">00</span>
+        <span class="cd-label">Ngày</span>
+      </div>
+      <div class="cd-box">
+        <span class="cd-num" id="cd-hours">00</span>
+        <span class="cd-label">Giờ</span>
+      </div>
+      <div class="cd-box">
+        <span class="cd-num" id="cd-mins">00</span>
+        <span class="cd-label">Phút</span>
+      </div>
+      <div class="cd-box">
+        <span class="cd-num" id="cd-secs">00</span>
+        <span class="cd-label">Giây</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" class="final-cta" target="_blank">🏆 Đăng ký ngay — Tranh tài cùng đồng nghiệp!</a>
+    </div>
+    <p class="final-micro reveal">Chỉ 1 phút điền form &nbsp;•&nbsp; Miễn phí 100% &nbsp;•&nbsp; 01 nội dung / người</p>
+    <p class="guarantee-line reveal">✅ Tất cả hạng mục đều trao thưởng — Hứa hẹn nhiều giải hấp dẫn!</p>
+    <div class="final-links reveal">
+      <a href="#section-event" class="final-link">📋 Xem lại thể lệ thi đấu</a>
+      <a href="#" class="final-link">💬 Liên hệ BTC qua Zalo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">viettel <span>networks</span></div>
+        <p class="footer-tagline">Ngày hội thể thao — Kết nối đồng đội,<br>Tranh tài đỉnh cao</p>
+        <a href="#" class="footer-zalo">💬 Zalo nhóm SKYT 2026</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Điều hướng</div>
+        <nav class="footer-nav">
+          <a href="#section-event">Nội dung thi đấu</a>
+          <a href="#section-prizes">Giải thưởng</a>
+          <a href="#section-how">Cách tham gia</a>
+          <a href="#section-faq">Câu hỏi thường gặp</a>
+          <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" target="_blank" style="color:var(--gold);font-weight:700">🎯 Đăng ký ngay →</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Ban Tổ Chức</div>
+        <div class="footer-contact-item">📋 Ban Tổ Chức Ngày hội SKYT 2026</div>
+        <div class="footer-contact-item">📱 <a href="#">Zalo nhóm BTC SKYT</a></div>
+        <div class="footer-contact-item">🔗 <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" target="_blank">Đăng ký tại đây</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="container">
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Ban Tổ Chức Ngày hội SKYT — Tất cả quyền được bảo lưu<br>Tổng Công ty Mạng lưới Viettel (VTNet)</p>
+      <div class="footer-event-badge">🏆 Ngày hội SKYT 01/06/2026 — Billiards &amp; Bowling</div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div id="sticky-bar">
+  <span class="sticky-text">🏆 Ngày hội SKYT 01/06 — Đăng ký ngay!</span>
+  <a href="https://forms.gle/1CkhKNQv2KjYCeLA9" class="sticky-btn" target="_blank">Đăng ký →</a>
+</div>
+
+<!-- TOAST -->
+<div id="toast">
+  <div class="toast-text"><span class="toast-dot"></span><span id="toast-msg">Đ/c Nguyễn Văn A vừa đăng ký Bowling Nam</span></div>
+</div>
+
+<script>
+// NAV SCROLL
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('sticky-bar').classList.toggle('visible', window.scrollY > 400);
+});
+
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+// PARTICLES
+const particlesContainer = document.getElementById('particles');
+const colors = ['#E30613','#FFD700','#FF6B6B','#FFF'];
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 6 + 2;
+  p.style.cssText = `
+    width:${size}px;height:${size}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*15+10}s;
+    animation-delay:-${Math.random()*15}s;
+    opacity:0.3;
+  `;
+  particlesContainer.appendChild(p);
+}
+
+// TABS
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// FAQ
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// COUNTDOWN
+function updateCountdown() {
+  const target = new Date('2026-06-01T00:00:00+07:00').getTime();
+  const now = Date.now();
+  const diff = Math.max(0, target - now);
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// COUNTER ANIMATION
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = el.dataset.prefix ? '0' + current : current;
+      if (current >= target) clearInterval(timer);
+    }, 40);
+  });
+}
+
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      if (entry.target.hasAttribute('data-target')) animateCounters();
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Stats counter trigger
+const statsObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) { animateCounters(); statsObserver.disconnect(); }
+}, { threshold: 0.3 });
+const statsSection = document.getElementById('stats');
+if (statsSection) statsObserver.observe(statsSection);
+
+// TOAST FOMO
+const toastData = [
+  'Đ/c Nguyễn Văn A vừa đăng ký Bowling Nam 3 phút trước',
+  'Đ/c Trần Thị B vừa đăng ký Bowling Nữ 5 phút trước',
+  'Đ/c Lê Văn C vừa đăng ký Carom 3 Băng 7 phút trước',
+  'Đ/c Phạm Thị D vừa đăng ký Billiards Lỗ 2 phút trước',
+  'Đ/c Hoàng Văn E vừa đăng ký Carom 1 Băng 8 phút trước',
+];
+let toastIdx = 0;
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toast-msg');
+function showToast() {
+  toastMsg.textContent = toastData[toastIdx % toastData.length];
+  toastIdx++;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+setTimeout(() => { showToast(); setInterval(showToast, 9000); }, 6000);
+</script>
+</body>
+</html>
